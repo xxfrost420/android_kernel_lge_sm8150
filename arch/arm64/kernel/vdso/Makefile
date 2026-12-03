@@ -1,3 +1,5 @@
+asflags-y += --target=aarch64-linux-gnu
+ccflags-y += --target=aarch64-linux-gnu
 # SPDX-License-Identifier: GPL-2.0
 #
 # Building a vDSO image for AArch64.
@@ -53,7 +55,7 @@ $(obj-vdso): %.o: %.S FORCE
 
 # Actual build commands
 quiet_cmd_vdsoas = VDSOA   $@
-      cmd_vdsoas = $(CC) $(a_flags) -c -o $@ $<
+      cmd_vdsoas = $(CC) --target=aarch64-linux-gnu $(a_flags) -c -o $@ $<
 
 # Install commands for the unstripped file
 quiet_cmd_vdso_install = INSTALL $@
@@ -64,3 +66,6 @@ vdso.so: $(obj)/vdso.so.dbg
 	$(call cmd,vdso_install)
 
 vdso_install: vdso.so
+
+AFLAGS_gettimeofday.o += --target=aarch64-linux-gnu
+AFLAGS_sigreturn.o += --target=aarch64-linux-gnu
