@@ -51,9 +51,12 @@ include/generated/vdso-offsets.h: $(obj)/vdso.so.dbg FORCE
 $(obj-vdso): %.o: %.S FORCE
 	$(call if_changed_dep,vdsoas)
 
+vdso_clang_target := $(if $(CROSS_COMPILE),,--target=aarch64-linux-gnu)
+asflags-y += $(vdso_clang_target)
+
 # Actual build commands
 quiet_cmd_vdsoas = VDSOA   $@
-      cmd_vdsoas = $(CC) $(a_flags) -c -o $@ $<
+      cmd_vdsoas = $(CC) $(vdso_clang_target) $(a_flags) -c -o $@ $<
 
 # Install commands for the unstripped file
 quiet_cmd_vdso_install = INSTALL $@
