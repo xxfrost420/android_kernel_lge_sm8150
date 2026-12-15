@@ -5,12 +5,6 @@
 /*
  * how to get the current stack pointer from C
  */
-static inline __attribute__((always_inline)) unsigned long __current_stack_pointer(void)
-{
-unsigned long sp;
-asm volatile("mov %0, sp" : "=r" (sp));
-return sp;
-}
-#define current_stack_pointer __current_stack_pointer()
+register unsigned long current_stack_pointer asm ("sp");
 
 #endif /* __ASM_STACK_POINTER_H */
