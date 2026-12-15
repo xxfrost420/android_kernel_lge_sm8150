@@ -33,6 +33,7 @@ static inline void arch_spin_lock(arch_spinlock_t *lock)
 {
 	unsigned int tmp;
 	arch_spinlock_t lockval, newval;
+	u32 ticket_incr = 1 << TICKET_SHIFT;
 
 	asm volatile(
 	/* Atomically increment the next ticket. */
@@ -64,7 +65,7 @@ static inline void arch_spin_lock(arch_spinlock_t *lock)
 	/* We got the lock. Critical section starts here. */
 "3:"
 	: "=&r" (lockval), "=&r" (newval), "=&r" (tmp), "+Q" (*lock)
-	: "Q" (lock->owner), "I" (1 << TICKET_SHIFT)
+	: "Q" (lock->owner), "r" (ticket_incr)
 	: "memory");
 }
 
@@ -72,6 +73,7 @@ static inline int arch_spin_trylock(arch_spinlock_t *lock)
 {
 	unsigned int tmp;
 	arch_spinlock_t lockval;
+	u32 ticket_incr = 1 << TICKET_SHIFT;
 
 	asm volatile(ARM64_LSE_ATOMIC_INSN(
 	/* LL/SC */
@@ -93,7 +95,7 @@ static inline int arch_spin_trylock(arch_spinlock_t *lock)
 	"	eor	%w1, %w1, %w0\n"
 	"1:")
 	: "=&r" (lockval), "=&r" (tmp), "+Q" (*lock)
-	: "I" (1 << TICKET_SHIFT)
+	: "r" (ticket_incr)
 	: "memory");
 
 	return !tmp;
