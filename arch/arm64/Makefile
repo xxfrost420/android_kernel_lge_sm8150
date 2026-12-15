@@ -16,6 +16,7 @@ ifeq ($(CROSS_COMPILE),)
 KBUILD_CFLAGS += --target=aarch64-linux-gnu
 KBUILD_AFLAGS += --target=aarch64-linux-gnu
 endif
+KBUILD_CFLAGS += -Wno-error=implicit-enum-enum-cast
 endif
 
 LDFLAGS_vmlinux	:=--no-undefined -X -z norelro
