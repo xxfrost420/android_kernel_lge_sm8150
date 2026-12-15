@@ -10,6 +10,14 @@
 #
 # Copyright (C) 1995-2001 by Russell King
 
+# Old kernel: without CROSS_COMPILE, clang defaults to the host target
+ifeq ($(cc-name),clang)
+ifeq ($(CROSS_COMPILE),)
+KBUILD_CFLAGS += --target=aarch64-linux-gnu
+KBUILD_AFLAGS += --target=aarch64-linux-gnu
+endif
+endif
+
 LDFLAGS_vmlinux	:=--no-undefined -X -z norelro
 CPPFLAGS_vmlinux.lds = -DTEXT_OFFSET=$(TEXT_OFFSET)
 GZFLAGS		:=-9
